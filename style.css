@@ -51,7 +51,7 @@ p{margin:0}
 
 /* 첫 화면 */
 .hero{position:relative;color:#fff;min-height:560px;display:flex;align-items:flex-end;
-  background:var(--ink) url(img/group.jpg) center/cover no-repeat}
+  background:var(--ink) url(img/hero-reformer.jpg) 50% 60%/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(35,24,21,.38)}
 .hero .wrap{width:100%;position:relative;padding-top:72px;padding-bottom:56px}
 .hero .where{font-size:14px;opacity:.9;margin-bottom:14px}
