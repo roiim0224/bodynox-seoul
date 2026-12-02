@@ -301,3 +301,16 @@ footer a{color:var(--ink)}
 .lv-desc strong{color:var(--ink);margin-right:6px}
 .check a{color:#fff;text-underline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* 회원 후기 */
+.reviews{background:var(--ink);color:#F4F1EA}
+.reviews h2{color:#fff}
+.reviews .lead{color:#CFC6BC}
+.reviews .eyebrow{color:var(--accent-dark-tx)}
+.rv-list{margin-top:28px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding-bottom:6px;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+.rv{flex:0 0 84%;scroll-snap-align:start;margin:0;background:#2E2422;border:1px solid #4A3F3C;border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.rv-star{color:var(--accent-dark-tx);font-size:14px;letter-spacing:2px}
+.rv blockquote{margin:12px 0 0;font-size:16px;line-height:1.75;color:#F4F1EA;flex:1}
+.rv figcaption{margin-top:16px;font-size:13px;color:#A99E94}
+.rv-more{margin-top:18px}
+.rv-more a{color:#fff;font-weight:700;text-underline-offset:3px}
+@media(min-width:860px){.rv-list{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:0}.rv{flex:none}}
