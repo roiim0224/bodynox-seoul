@@ -99,10 +99,11 @@
 
 // 강사 프로필 (instructors.js)
 (function(){
-  var L = window.SEOUL_INSTRUCTORS, ul = document.getElementById("team-list"); if(!L || !ul) return;
+  var L = window.SEOUL_INSTRUCTORS, ul = document.getElementById("team-list"), um = document.getElementById("team-masters"); if(!L || !ul) return;
   function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
   L.forEach(function(p){
-    var li = document.createElement("li"); li.className = "member";
+    var isM = um && /Master/.test(p.role);
+    var li = document.createElement("li"); li.className = "member" + (isM ? " is-master" : "");
     var body = "";
     if(p.intro) body += '<p class="m-intro">' + esc(p.intro) + '</p>';
     if(p.forWhom && p.forWhom.length) body += '<p class="m-h">이런 분께 권합니다</p><ul class="m-list">' + p.forWhom.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
@@ -110,11 +111,13 @@
     if(p.link) body += '<p class="m-link"><a href="' + p.link.href + '" target="_blank" rel="noopener">' + esc(p.link.label) + ' <span aria-hidden="true">↗</span></a></p>';
     li.innerHTML =
       '<details><summary>' +
-        '<img src="' + p.photo + '" alt="' + esc(p.name) + ' 강사 사진" width="480" height="600" loading="lazy">' +
+        (isM ? '<img src="' + p.photo + '" alt="' + esc(p.name) + ' 강사 사진" width="480" height="600" loading="lazy">'
+             : '<img class="m-face" src="' + p.photo.replace("img/staff/", "img/staff/face/") + '" alt="' + esc(p.name) + ' 강사 사진" width="240" height="240" loading="lazy">') +
+        '<span class="m-txt">' +
         '<span class="m-name">' + esc(p.name) + (p.en ? ' <span class="m-en">' + esc(p.en) + '</span>' : '') + '</span>' +
         '<span class="m-role">' + esc(p.role) + '</span>' +
-        '<span class="m-more">자세히</span>' +
+        '<span class="m-more">자세히</span></span>' +
       '</summary><div class="m-body">' + body + '</div></details>';
-    ul.appendChild(li);
+    (isM ? um : ul).appendChild(li);
   });
 })();

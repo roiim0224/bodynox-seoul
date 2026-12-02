@@ -322,3 +322,21 @@ footer a{color:var(--ink)}
 .room-row figure{margin:0;flex:none;scroll-snap-align:start}
 .room-row img{height:300px;width:auto;border-radius:10px;display:block;background:var(--line)}
 @media(min-width:860px){.room-row{margin:12px 0 0;padding:0;flex-wrap:wrap;overflow:visible}.room-row img{height:320px}}
+/* 강사 — 마스터 큰 카드 + 강사진 목록, 사진 톤 흑백 통일 */
+.member img{filter:grayscale(1)}
+.team-masters{grid-template-columns:1fr 1fr}
+.team-sub{margin-top:36px;font-size:15px;font-weight:700;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.team-list{display:block;margin-top:0}
+.team-list .member{border-bottom:1px solid var(--line)}
+.team-list .member summary{display:flex;align-items:center;gap:14px;padding:12px 0}
+.team-list .m-face{width:64px;height:64px;aspect-ratio:auto;border-radius:50%;flex:none}
+.team-list .m-txt{flex:1;min-width:0}
+.team-list .m-name{margin-top:0;font-size:16px}
+.team-list .m-more{margin-top:2px}
+.team-list .member details[open] summary{display:flex;align-items:center}
+.team-list .m-body{padding:0 0 16px 78px}
+@media(min-width:768px){
+  .team-masters{grid-template-columns:repeat(2,minmax(0,300px));gap:24px}
+  .team-list{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;align-items:start}
+  .team-list .member details[open] summary{grid-template-columns:none}
+}
