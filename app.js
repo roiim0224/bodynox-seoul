@@ -9,7 +9,7 @@
   var RV = window.SEOUL_REVIEWS, rvList = document.getElementById("rv-list");
   if(RV && rvList){
     rvList.innerHTML = RV.items.map(function(r){
-      var meta = "네이버 예약 리뷰 · " + RV.branch + (r.date ? " · " + r.date : "");
+      var meta = "네이버 예약 리뷰" + (RV.branch ? " · " + RV.branch : "") + (r.date ? " · " + r.date : "");
       return '<figure class="rv"><div class="rv-star" aria-label="별점 5점">★★★★★</div><blockquote>' +
         r.text.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</blockquote><figcaption>' + meta + '</figcaption></figure>';
     }).join("");
