@@ -1,0 +1,19 @@
+(function(){
+  var CFG = window.SEOUL_CONFIG || {};
+
+  // 유입 경로 기록은 2026-12-02 대표 결정으로 쓰지 않음 — 경로는 네이버 예약 후 보내는 구글 폼의 "어떻게 알게 되셨나요?" 질문으로 집계.
+
+  // 연락처 남기기 신청서는 2026-12-02 대표 지시로 없앰 — 상담 예약은 네이버 예약 하나로 받습니다.
+
+  // 링크 주소 채우기
+  [].forEach.call(document.querySelectorAll("[data-kakao]"), function(a){ a.href = CFG.kakaoChat; });
+  [].forEach.call(document.querySelectorAll("[data-map]"), function(a){ a.href = CFG.naverMap; });
+
+  // 네이버 예약 버튼(상담 예약 버튼 전부)
+  [].forEach.call(document.querySelectorAll("[data-book]"), function(a){ if(CFG.naverBooking) a.href = CFG.naverBooking; });
+  if(CFG.phone){
+    [].forEach.call(document.querySelectorAll("[data-tel]"), function(a){ a.href = "tel:" + CFG.phone; });
+    [].forEach.call(document.querySelectorAll("[data-tel-text]"), function(el){ el.textContent = CFG.phone; });
+  }
+  if(CFG.instagram) [].forEach.call(document.querySelectorAll("[data-insta]"), function(a){ a.href = CFG.instagram; });
+})();
