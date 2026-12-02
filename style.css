@@ -314,3 +314,11 @@ footer a{color:var(--ink)}
 .rv-more{margin-top:18px}
 .rv-more a{color:#fff;font-weight:700;text-underline-offset:3px}
 @media(min-width:860px){.rv-list{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:0}.rv{flex:none}}
+/* 공간 — 방별 사진 */
+.rooms{margin-top:28px;display:grid;gap:32px}
+.room h3{font-size:18px}
+.room p{margin-top:4px;color:var(--soft);font-size:15px}
+.room-row{margin:12px -20px 0;padding:0 20px 4px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.room-row figure{margin:0;flex:none;scroll-snap-align:start}
+.room-row img{height:300px;width:auto;border-radius:10px;display:block;background:var(--line)}
+@media(min-width:860px){.room-row{margin:12px 0 0;padding:0;flex-wrap:wrap;overflow:visible}.room-row img{height:320px}}
