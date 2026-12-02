@@ -46,10 +46,11 @@
   });
   select(0);
 
-  // 개인 스타터
+  // 초보자 프로그램 (개인수업 2회)
   $("p-starter-title").textContent = P.starter.title;
   $("p-starter-note").textContent = P.starter.note;
-  var sh = '<table class="ptable"><thead><tr><th scope="col">강사 등급</th><th scope="col">가격</th><th scope="col">이용기간</th><th scope="col">1회당</th></tr></thead><tbody>';
+  $("p-starter-note").hidden = !P.starter.note;
+  var sh = '<table class="ptable"><thead><tr><th scope="col">회원권</th><th scope="col">가격</th><th scope="col">이용기간</th><th scope="col">1회당</th></tr></thead><tbody>';
   P.starter.rows.forEach(function(r){
     sh += '<tr><th scope="row">' + r[0] + '</th><td>' + won(r[2]) + '</td><td>' + (P.starter.days ? P.starter.days + '일' : PH("반영 예정")) + '</td><td>' + won(Math.round(r[2]/r[1])) + '</td></tr>';
   });
