@@ -340,3 +340,9 @@ footer a{color:var(--ink)}
   .team-list{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;align-items:start}
   .team-list .member details[open] summary{grid-template-columns:none}
 }
+
+/* 첫 화면 배경영상 */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.hero::before{z-index:1}
+.hero .wrap{z-index:2}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
