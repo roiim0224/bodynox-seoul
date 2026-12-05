@@ -165,7 +165,7 @@ writeFileSync(path.join(ROOT, "llms.txt"), llms);
 writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${SITE}/privacy.html</loc><lastmod>${today}</lastmod></url>
+  <!-- privacy.html 은 noindex 라 사이트맵에 넣지 않는다 (2026-12-05) -->
 </urlset>
 `);
 console.log("완료: index.html(미리 그린 HTML·JSON-LD), llms.txt, sitemap.xml —", offers.length, "개 상품,", faq.length, "개 FAQ");
