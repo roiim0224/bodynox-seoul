@@ -1,0 +1,25 @@
+# 서울역 바디녹스 — 검색엔진과 AI 검색 로봇 모두 허용합니다.
+User-agent: *
+Allow: /
+
+# 네이버
+User-agent: Yeti
+Allow: /
+
+# AI 검색·답변 서비스
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://seoul.bodynox.co.kr/sitemap.xml

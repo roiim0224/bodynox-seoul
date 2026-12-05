@@ -8,5 +8,17 @@ window.SEOUL_CONFIG = {
   // 네이버 예약(상담 예약 버튼 전부): 서울역점 "무료 방문상담" 상품 예약 화면으로 바로 연결 — 2026-12-02
   naverBooking: "https://booking.naver.com/booking/6/bizes/1664825/items/7719243",
   phone: "010-8869-3238",                       // 대표 연락처
-  instagram: "https://www.instagram.com/bodynox/" // @bodynox
+  instagram: "https://www.instagram.com/bodynox/", // @bodynox
+  // 분석 도구 (2026-12-05 대표 승인): 광화문 홈페이지와 같은 GA4·메타 픽셀을 씀. GA4에서는 호스트 이름(seoul.bodynox.co.kr)으로 구분.
+  // 영업시간 (2026-12-05 대표 제공) — 오시는 길·구조화 데이터·llms.txt에 함께 쓰임
+  hours: [
+    { label: "평일", days: ["Monday","Tuesday","Wednesday","Thursday","Friday"], open: "07:00", close: "21:00" },
+    { label: "토요일", days: ["Saturday"], open: "09:00", close: "15:00" },
+    { label: "일요일", days: ["Sunday"], open: "09:00", close: "12:00" }
+  ],
+  // 지도 좌표: OpenStreetMap '트윈시티남산'(한강대로 366) 건물 위치, 2026-12-05
+  geo: { lat: 37.55068, lng: 126.97267 },
+  postalCode: "04323",
+  ga4Id: "G-MQ97ETPTJG",
+  metaPixelId: "2153611785585911"
 };

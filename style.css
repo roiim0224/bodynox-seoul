@@ -346,3 +346,9 @@ footer a{color:var(--ink)}
 .hero::before{z-index:1}
 .hero .wrap{z-index:2}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* 운영시간 (오시는 길) */
+.hours-t{margin-top:16px;font-weight:700}
+.hours{list-style:none;margin:6px 0 0;padding:0}
+.hours li{display:flex;gap:12px;line-height:1.8}
+.hours li span:first-child{min-width:4.5em;color:var(--soft)}

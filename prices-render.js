@@ -18,6 +18,7 @@
   // 개인수업: 강사 등급 탭
   $("p-personal-note").textContent = P.personal.note;
   var tabs = $("p-tabs"), box = $("p-personal");
+  tabs.innerHTML = ""; box.innerHTML = "";   // 미리 그려 둔 HTML(검색용)을 지우고 다시 그림
   P.personal.levels.forEach(function(lv, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "tab"; b.setAttribute("role","tab");
@@ -74,6 +75,7 @@
 // 그룹수업 시간대 (timetable.js)
 (function(){
   var T = window.SEOUL_TIMETABLE, ul = document.getElementById("tt"); if(!T || !ul) return;
+  ul.innerHTML = "";
   // 시간이 같은 연속 요일은 한 줄로 묶음 (예: 월~금)
   var groups = [];
   T.days.forEach(function(d){
@@ -94,12 +96,14 @@
   if(T.rooms) pre.push("그룹실 " + T.rooms + "곳");
   if(T.capacity) pre.push("수업당 정원 " + T.capacity + "명");
   if(T.updated) pre.push(T.updated);
-  if(pre.length) n.textContent = pre.join(" · ") + ". " + n.textContent;
+  var base = n.getAttribute("data-base") || n.textContent;
+  if(pre.length) n.textContent = pre.join(" · ") + ". " + base;
 })();
 
 // 강사 프로필 (instructors.js)
 (function(){
   var L = window.SEOUL_INSTRUCTORS, ul = document.getElementById("team-list"), um = document.getElementById("team-masters"); if(!L || !ul) return;
+  ul.innerHTML = ""; if(um) um.innerHTML = "";
   function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
   L.forEach(function(p){
     var isM = um && /Master/.test(p.role);

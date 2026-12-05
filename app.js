@@ -16,6 +16,10 @@
     var more = document.getElementById("rv-more"); if(more && RV.more) more.href = RV.more;
   }
 
+  // 영업시간 (config.js hours)
+  var hb = document.getElementById("hours");
+  if(hb && CFG.hours) hb.innerHTML = CFG.hours.map(function(h){ return '<li><span>' + h.label + '</span> <span class="num">' + h.open + '–' + h.close + '</span></li>'; }).join("");
+
   // 링크 주소 채우기
   [].forEach.call(document.querySelectorAll("[data-kakao]"), function(a){ a.href = CFG.kakaoChat; });
   [].forEach.call(document.querySelectorAll("[data-map]"), function(a){ a.href = CFG.naverMap; });
