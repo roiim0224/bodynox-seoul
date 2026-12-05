@@ -98,7 +98,7 @@ src = src.replace(/<!--jsonld-->[\s\S]*?<!--\/jsonld-->/,
   `<!--jsonld--><script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script><!--/jsonld-->`);
 // 캐시 갱신용 버전 표시: 파일 내용이 바뀌면 ?v= 값이 바뀌어 방문자 브라우저가 새 파일을 받음
 const { createHash } = await import("node:crypto");
-src = src.replace(/(src|href)="([a-z0-9-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, a, f) => {
+src = src.replace(/(src|href)="([a-z0-9-]+\.(?:js|css))(?:\?v=[\w-]+)?"/g, (m, a, f) => {
   try { return `${a}="${f}?v=${createHash("md5").update(rd(f)).digest("hex").slice(0, 8)}"`; } catch { return m; }
 });
 writeFileSync(path.join(ROOT, "index.html"), src);
