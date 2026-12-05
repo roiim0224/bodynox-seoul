@@ -352,3 +352,7 @@ footer a{color:var(--ink)}
 .hours{list-style:none;margin:6px 0 0;padding:0}
 .hours li{display:flex;gap:12px;line-height:1.8}
 .hours li span:first-child{min-width:4.5em;color:var(--soft)}
+.hero-sound{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(35,24,21,.55);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.hero-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:720px){.hero-sound{top:12px;bottom:auto;right:12px}}
+@media (prefers-reduced-motion:reduce){.hero-sound{display:none}}

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=577c3c1b">
+<link rel="stylesheet" href="style.css?v=5e11f226">
 </head>
 <body>
 
@@ -48,6 +48,7 @@
       <source media="(max-width:720px)" src="video/hero-mobile.mp4" type="video/mp4">
       <source src="video/hero-pc.mp4" type="video/mp4">
     </video>
+    <button type="button" class="hero-sound" aria-pressed="false" aria-label="배경음악 켜기"><span class="ico" aria-hidden="true">🔇</span><span class="lbl">소리 켜기</span></button>
     <div class="wrap">
       <p class="where">서울역 · 남산 트윈시티 B동 1층</p>
       <h1>운동을 정하기 전에,<br>내 몸을 먼저 확인합니다</h1>
@@ -297,5 +298,11 @@
 <script src="reviews.js?v=7e63d6db"></script>
 <script src="prices-render.js?v=12378b1f"></script>
 <script src="app.js?v=d469895c"></script>
+<script>
+(function(){var v=document.querySelector('.hero-video'),b=document.querySelector('.hero-sound');if(!v||!b)return;
+b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.volume=.6;v.play();}
+b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기');
+b.querySelector('.ico').textContent=on?'🔊':'🔇';b.querySelector('.lbl').textContent=on?'소리 끄기':'소리 켜기';});})();
+</script>
 </body>
 </html>
