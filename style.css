@@ -356,3 +356,6 @@ footer a{color:var(--ink)}
 .hero-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:720px){.hero-sound{top:12px;bottom:auto;right:12px}}
 @media (prefers-reduced-motion:reduce){.hero-sound{display:none}}
+/* 카카오톡 버튼 — 카카오 브랜드 색 (#FEE500, 글자 검정 85%) */
+.btn-kakao{background:#FEE500;color:rgba(0,0,0,.85);border-color:#FEE500}
+.btn-kakao:hover{background:#F5DC00;border-color:#F5DC00}
