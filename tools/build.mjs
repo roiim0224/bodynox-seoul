@@ -69,8 +69,8 @@ const per = offers.filter((o) => o.price > 0).map((o) => {
 const jsonld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": "https://www.bodynox.co.kr/#org", name: "바디녹스", alternateName: ["BODYNOX", "(주)바디녹스인터내셔널"],
-      url: "https://www.bodynox.co.kr/", logo: `${SITE}/img/favicon-512.png`, sameAs: [C.instagram] },
+    { "@type": "Organization", "@id": "https://www.bodynox.co.kr/#org", name: "바디녹스", alternateName: ["BODYNOX", "바디녹스 필라테스", "(주)바디녹스인터내셔널"],
+      url: "https://www.bodynox.co.kr/", logo: `${SITE}/img/favicon-512.png`, sameAs: [C.instagram, "https://blog.naver.com/bodynox"] },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Bodynox & Garuda 서울역", inLanguage: "ko-KR",
       publisher: { "@id": "https://www.bodynox.co.kr/#org" } },
     { "@type": "ExerciseGym", "@id": `${SITE}/#studio`,

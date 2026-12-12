@@ -55,6 +55,7 @@ p{margin:0}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(35,24,21,.38)}
 .hero .wrap{width:100%;position:relative;padding-top:72px;padding-bottom:56px}
 .hero .where{font-size:14px;opacity:.9;margin-bottom:14px}
+.hero h1 .where{display:block;font-weight:400;letter-spacing:normal;line-height:1.5}
 .hero h1{font-size:clamp(30px,8vw,52px);font-weight:700;max-width:14em;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .hero p.sub{text-shadow:0 1px 10px rgba(0,0,0,.45);margin-top:18px;font-size:clamp(16px,4vw,19px);max-width:30em;opacity:.95}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
