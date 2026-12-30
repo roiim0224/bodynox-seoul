@@ -53,7 +53,7 @@
   $("p-starter-note").hidden = !P.starter.note;
   var sh = '<table class="ptable"><thead><tr><th scope="col">회원권</th><th scope="col">가격</th><th scope="col">이용기간</th><th scope="col">1회당</th></tr></thead><tbody>';
   P.starter.rows.forEach(function(r){
-    sh += '<tr><th scope="row">' + r[0] + '</th><td>' + won(r[2]) + '</td><td>' + (r[3] ? r[3] + '일' : '–') + '</td><td>' + won(Math.round(r[2]/r[1])) + '</td></tr>';
+    sh += '<tr><th scope="row">' + r[0] + '</th><td>' + won(r[2]) + '</td><td>' + (typeof r[3] === 'number' ? r[3] + '일' : r[3]) + '</td><td>' + won(Math.round(r[2]/r[1])) + '</td></tr>';
   });
   $("p-starter").innerHTML = sh + '</tbody></table>';
 

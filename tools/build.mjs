@@ -60,7 +60,7 @@ const offer = (name, price, days, extra = {}) => ({ "@type": "Offer", name, pric
 const offers = [offer("첫 분석 상담 (체형·보행·족압 분석 30분 + 개인별 운동 컨설팅)", 0)];
 P.group.rows.forEach(([n, w, d]) => offers.push(offer(`그룹수업 ${n}회`, w, d)));
 P.personal.levels.forEach((lv) => lv.rows.forEach(([n, w, d]) => offers.push(offer(`개인수업 ${lv.name} 강사 ${n}회`, w, d))));
-P.starter.rows.forEach(([, , w, d, name]) => offers.push(offer(name, w, d)));
+P.starter.rows.forEach(([, , w, d, name]) => offers.push(offer(name, w, typeof d === "number" ? d : 0, typeof d === "string" ? { description: `이용기간 ${d}` } : {})));
 P.duet.rows.forEach(([n, w, d]) => offers.push(offer(`듀엣수업 ${n}회 (1인 가격)`, w, d)));
 const per = offers.filter((o) => o.price > 0).map((o) => {
   const n = +(o.name.match(/(\d+)회/) || [0, 2])[1]; return Math.round(o.price / n);
@@ -143,7 +143,7 @@ ${tt}
 ${P.personal.levels.map((lv) => `### ${lv.name} (${lv.desc})\n${rows(lv.rows)}`).join("\n")}
 
 ## ${P.starter.title}
-${P.starter.rows.map(([, , w, d, name]) => `- ${name} ${won(w)}${d ? ` (이용기간 ${d}일)` : ""}`).join("\n")}
+${P.starter.rows.map(([, , w, d, name]) => `- ${name} ${won(w)}${` (이용기간 ${typeof d === "number" ? d + "일" : d})`}`).join("\n")}
 
 ## 듀엣수업 (1인 가격)
 ${rows(P.duet.rows)}
