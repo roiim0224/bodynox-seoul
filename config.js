@@ -16,6 +16,9 @@ window.SEOUL_CONFIG = {
     { label: "토요일", days: ["Saturday"], open: "09:00", close: "15:00" },
     { label: "일요일", days: ["Sunday"], open: "09:00", close: "12:00" }
   ],
+  // 휴관일·무료 분석 상담 시간 (2026-12-30 대표 제공)
+  closed: "휴관 (1월 1일 포함)",
+  consultHours: "평일 09:00–20:00 (공휴일 제외)",
   // 지도 좌표: OpenStreetMap '트윈시티남산'(한강대로 366) 건물 위치, 2026-12-05
   geo: { lat: 37.55068, lng: 126.97267 },
   postalCode: "04323",

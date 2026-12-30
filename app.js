@@ -18,7 +18,8 @@
 
   // 영업시간 (config.js hours)
   var hb = document.getElementById("hours");
-  if(hb && CFG.hours) hb.innerHTML = CFG.hours.map(function(h){ return '<li><span>' + h.label + '</span> <span class="num">' + h.open + '–' + h.close + '</span></li>'; }).join("");
+  if(hb && CFG.hours) hb.innerHTML = CFG.hours.map(function(h){ return '<li><span>' + h.label + '</span> <span class="num">' + h.open + '–' + h.close + '</span></li>'; }).join("") +
+    (CFG.closed ? '<li><span>공휴일</span> <span>' + CFG.closed + '</span></li>' : "");
 
   // 링크 주소 채우기
   [].forEach.call(document.querySelectorAll("[data-kakao]"), function(a){ a.href = CFG.kakaoChat; });

@@ -60,7 +60,7 @@ const offer = (name, price, days, extra = {}) => ({ "@type": "Offer", name, pric
 const offers = [offer("첫 분석 상담 (체형·보행·족압 분석 30분 + 개인별 운동 컨설팅)", 0)];
 P.group.rows.forEach(([n, w, d]) => offers.push(offer(`그룹수업 ${n}회`, w, d)));
 P.personal.levels.forEach((lv) => lv.rows.forEach(([n, w, d]) => offers.push(offer(`개인수업 ${lv.name} 강사 ${n}회`, w, d))));
-P.starter.rows.forEach(([label, , w]) => offers.push(offer(`${P.starter.title}`, w, P.starter.days)));
+P.starter.rows.forEach(([, , w, d, name]) => offers.push(offer(name, w, d)));
 P.duet.rows.forEach(([n, w, d]) => offers.push(offer(`듀엣수업 ${n}회 (1인 가격)`, w, d)));
 const per = offers.filter((o) => o.price > 0).map((o) => {
   const n = +(o.name.match(/(\d+)회/) || [0, 2])[1]; return Math.round(o.price / n);
@@ -117,7 +117,8 @@ const llms = `# Bodynox & Garuda 서울역 (바디녹스 서울역)
 - 주소: 서울 용산구 한강대로 366 남산트윈시티 B동 1층 (서울역 인근)
 - 예약: 네이버 예약 "무료 방문상담" ${C.naverBooking}
 - 문의: 카카오톡 ${C.kakaoChat} · 전화 ${C.phone}
-- 운영시간: ${C.hours.map((h) => `${h.label} ${h.open}–${h.close}`).join(" · ")}
+- 운영시간: ${C.hours.map((h) => `${h.label} ${h.open}–${h.close}`).join(" · ")} · 공휴일 ${C.closed}
+- 무료 분석 상담 시간: ${C.consultHours}
 - 인스타그램: @bodynox ${C.instagram}
 - 운영: (주)바디녹스인터내셔널 (바디녹스, 2006년부터 필라테스). 같은 브랜드의 광화문 센터는 https://www.bodynox.co.kr
 
@@ -142,7 +143,7 @@ ${tt}
 ${P.personal.levels.map((lv) => `### ${lv.name} (${lv.desc})\n${rows(lv.rows)}`).join("\n")}
 
 ## ${P.starter.title}
-${P.starter.rows.map(([l, n, w]) => `- ${l} ${won(w)} (이용기간 ${P.starter.days}일)`).join("\n")}
+${P.starter.rows.map(([, , w, d, name]) => `- ${name} ${won(w)}${d ? ` (이용기간 ${d}일)` : ""}`).join("\n")}
 
 ## 듀엣수업 (1인 가격)
 ${rows(P.duet.rows)}
